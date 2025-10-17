@@ -1,0 +1,10 @@
+applications:
+  - name: main-spring-app
+    path: target/main-spring-app-1.0.0-SNAPSHOT.jar
+    memory: 512M
+    instances: 1
+    buildpacks:
+      - https://github.com/cloudfoundry/java-buildpack.git
+    env:
+      JBP_CONFIG_SPRING_AUTO_RECONFIGURATION: '{enabled: false}'
+      JAVA_OPTS: '-Dliba.product-name=SAP BTP Reuse Demo'
