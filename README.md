@@ -42,6 +42,12 @@ The parent `pom.xml` manages shared Spring Boot dependency versions, Java versio
 Run the build from the repository root:
 
 ```powershell
+mvn -q clean package
+```
+
+If you prefer to use the Maven Wrapper instead:
+
+```powershell
 .\mvnw.cmd clean package
 ```
 
@@ -58,6 +64,13 @@ This command compiles both libraries, runs their tests, and finally builds `Main
 Each library compiles on its own. Examples:
 
 ```powershell
+mvn -q -pl reuseAppLib/libA clean package
+mvn -q -pl reuseAppLib/LibB clean package
+```
+
+If you prefer the Maven Wrapper:
+
+```powershell
 .\mvnw.cmd -pl reuseAppLib/libA clean package
 .\mvnw.cmd -pl reuseAppLib/LibB clean package
 ```
@@ -67,6 +80,12 @@ The `-pl` (projects list) switch tells Maven to build only the requested module.
 ## Running Locally
 
 Package the project and start the main service:
+
+```powershell
+mvn -q -pl MainSpringApp -am spring-boot:run
+```
+
+If you prefer the Maven Wrapper:
 
 ```powershell
 .\mvnw.cmd -pl MainSpringApp -am spring-boot:run
